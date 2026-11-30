@@ -327,7 +327,7 @@
     return element;
   }
 
-  async function playMedals(awards) {
+  async function playMedals(awards, options = {}) {
     if (busy || !Array.isArray(awards) || awards.length === 0) {
       return false;
     }
@@ -419,6 +419,36 @@
       add(item, "p", award.condition);
     }
 
+    // メダルと同時に自己ベストを更新した場合、
+    // 別の演出を重ねず、この祝福画面にまとめます。
+    if (
+      options.newChallengeRecord === true &&
+      Number.isInteger(options.challengeCorrectCount) &&
+      options.challengeCorrectCount > 0 &&
+      options.challengeCorrectCount <= 100
+    ) {
+      const recordBox = add(
+        content, "div", null, "qe-award"
+      );
+
+      recordBox.style.border = "2px solid #ffe79b";
+      recordBox.style.background =
+        "linear-gradient(120deg,#69451488,#b77e2422)";
+
+      const recordTitle = add(
+        recordBox, "strong", "NEW RECORD!"
+      );
+
+      recordTitle.style.color = "#fff0a5";
+      recordTitle.style.fontSize = "1.4rem";
+
+      add(
+        recordBox,
+        "p",
+        `自己ベスト更新　${options.challengeCorrectCount}問連続正解`
+      );
+    }
+    
     const close = add(
       content, "button", "やった！ 結果を見る", "qe-close"
     );
