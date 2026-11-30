@@ -1,8 +1,8 @@
 "use strict";
 
-(() => {
+(async () => {
   const letters = ["A", "B", "C", "D"];
-  const data = window.ITQUIZ_DATA;
+  let data = window.ITQUIZ_DATA;
   const storage = window.ITQUIZ_STORAGE;
   const get = (id) => document.getElementById(id);
 
@@ -633,28 +633,69 @@
     button.addEventListener("click", goHome);
   });
 
+  const startButtonIds = [
+    "start-random",
+    "start-genre",
+    "start-challenge"
+  ];
+
+  // 読み込み完了まで出題を開始できないようにします。
+  for (const id of startButtonIds) {
+    get(id).disabled = true;
+  }
+
+  genreSelect.disabled = true;
+
+  let dataLoadMessage = "";
+
+  /*
+   * loaderが接続されている場合は、本番JSONの読み込みを待ちます。
+   * 読み込みに失敗しても、ダミーデータへは戻しません。
+   *
+   * loader未接続の準備段階では、従来のデータを使用します。
+   */
+  if (window.ITQUIZ_DATA_READY !== undefined) {
+    data = null;
+
+    try {
+      const loaded = await window.ITQUIZ_DATA_READY;
+
+      if (loaded && loaded.ok) {
+        data = loaded.data;
+      } else {
+        dataLoadMessage = loaded && loaded.message
+          ? loaded.message
+          : "問題データを読み込めませんでした。";
+      }
+    } catch (error) {
+      console.warn("ITQuiz: data initialization failed", error);
+
+      dataLoadMessage =
+        "問題データの準備中にエラーが発生しました。" +
+        "再読み込みしてください。";
+    }
+  }
+
   if (
     !data ||
     data.schemaVersion !== 1 ||
-    !Array.isArray(data.questions)
+    !Array.isArray(data.questions) ||
+    data.questions.length === 0
   ) {
-    for (const id of [
-      "start-random",
-      "start-genre",
-      "start-challenge"
-    ]) {
-      get(id).disabled = true;
-    }
+    get("data-summary").textContent =
+      "問題データを読み込めませんでした。";
 
     showError(
+      dataLoadMessage ||
       "問題データを読み込めませんでした。" +
-      "questions.jsが保存されているか確認してください。"
+      "配信ファイルを確認して再読み込みしてください。"
     );
 
     return;
   }
 
   pool = uniqueQuestions(data.questions);
+  genreSelect.disabled = false;
 
   const genres = [
     ...new Set(pool.map((question) => question.genre))
@@ -690,7 +731,7 @@
   get("start-challenge").disabled = pool.length < 100;
 
   get("data-summary").textContent =
-    `ダミーデータ：${pool.length}問・${genres.length}ジャンル`;
+    `収録問題：${pool.length}問・${genres.length}ジャンル`;
 
   get("challenge-note").textContent = pool.length >= 100
     ? "100問を問題IDの重複なしで出題。不正解でその回は終了します。"
