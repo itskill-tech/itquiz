@@ -5,7 +5,7 @@
  * この版番号も必ず変更します。
  */
 const CACHE_PREFIX = "itquiz-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}2026-01`;
+const CACHE_NAME = `${CACHE_PREFIX}2026-02`;
 
 // GitHub Pagesの /itquiz/ 配下を基準にします。
 const BASE_URL = new URL("./", self.location.href);
