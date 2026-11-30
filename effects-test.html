@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>IT基礎クイズ｜演出テスト</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #edf0ff;
+      color: #29345e;
+      font-family: system-ui, sans-serif;
+      line-height: 1.7;
+    }
+
+    main {
+      max-width: 620px;
+      margin: auto;
+      padding: 24px 16px 48px;
+    }
+
+    h1 { font-size: 1.5rem; }
+
+    .note {
+      padding: 16px;
+      border: 2px solid #c8b8ed;
+      border-radius: 16px;
+      background: white;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      margin: 14px 0;
+      padding: 12px;
+      border: 0;
+      border-radius: 14px;
+      background: #7550d4;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #d3d8e4;
+      color: #535d72;
+      cursor: default;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #155fcc;
+      outline-offset: 4px;
+    }
+
+    #score {
+      padding: 20px;
+      border-radius: 16px;
+      background: white;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>演出テスト専用ページ</h1>
+
+    <p class="note">
+      表示内容はすべてテスト用です。
+      本体の成績・学習日・メダル取得状況は変更しません。
+      効果音はありません。
+    </p>
+
+    <p id="status" role="status">確認したい演出を選んでください。</p>
+
+    <button type="button" data-test="bronze">
+      ブロンズメダル
+    </button>
+
+    <button type="button" data-test="silver">
+      シルバーメダル
+    </button>
+
+    <button type="button" data-test="gold">
+      ゴールドメダル
+    </button>
+
+    <button type="button" data-test="platinum">
+      プラチナメダル
+    </button>
+
+    <button type="button" data-test="multiple">
+      満点＋複数メダルの同時達成
+    </button>
+
+    <button type="button" data-test="clear">
+      100問クリア：新規メダルなし
+    </button>
+
+    <button type="button" data-test="clear-medals">
+      100問クリア＋メダル＋自己ベスト更新
+    </button>
+
+    <button type="button" data-test="perfect">
+      10問満点：紙吹雪のみ
+    </button>
+
+    <p id="score">満点テスト表示欄</p>
+
+    <p class="note">
+      「動きを減らす」設定を有効にした場合は、
+      前置きのアニメーションや紙吹雪を省いて表示します。
+      このページでは演出の見た目だけを確認します。
+      保存条件・獲得判定のテストは別途行います。
+    </p>
+
+    <p><a href="./">本体へ戻る</a></p>
+  </main>
+
+  <script src="./effects.js?v=4"></script>
+
+  <script>
+    "use strict";
+
+    const buttons = [...document.querySelectorAll("[data-test]")];
+    const status = document.getElementById("status");
+
+    function award(tier, title, condition) {
+      return { tier, title, condition };
+    }
+
+    async function runTest(name) {
+      const effects = window.ITQUIZ_EFFECTS;
+
+      if (!effects) {
+        throw new Error("effects.jsを読み込めませんでした。");
+      }
+
+      if (name === "perfect") {
+        effects.playPerfect();
+
+        await new Promise((resolve) => {
+          window.setTimeout(resolve, 2500);
+        });
+
+        return;
+      }
+
+      let awards = [];
+      let options = {};
+
+      if (["bronze", "silver", "gold", "platinum"].includes(name)) {
+        const days = {
+          bronze: 3,
+          silver: 7,
+          gold: 30,
+          platinum: 100
+        };
+
+        awards = [
+          award(
+            name,
+            "連続学習【テスト】",
+            `${days[name]}日連続で学習`
+          )
+        ];
+      } else if (name === "multiple") {
+        awards = [
+          award(
+            "silver",
+            "全ジャンル10問チャレンジ【テスト】",
+            "全ジャンル10問で4回連続満点"
+          ),
+          award(
+            "gold",
+            "連続学習【テスト】",
+            "30日連続で学習"
+          )
+        ];
+
+        options.perfectTen = true;
+      } else if (name === "clear") {
+        options.challengeCleared = true;
+      } else if (name === "clear-medals") {
+        awards = [
+          award(
+            "platinum",
+            "100問連続チャレンジ【テスト】",
+            "1回の挑戦で100問連続正解"
+          ),
+          award(
+            "bronze",
+            "連続学習【テスト】",
+            "3日連続で学習"
+          )
+        ];
+
+        options = {
+          challengeCleared: true,
+          newChallengeRecord: true,
+          challengeCorrectCount: 100
+        };
+      }
+
+      const played = await effects.playMedals(awards, options);
+
+      if (!played) {
+        throw new Error("演出を開始できませんでした。");
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", async () => {
+        buttons.forEach((item) => {
+          item.disabled = true;
+        });
+
+        status.textContent = "テスト中です。成績は変更していません。";
+
+        try {
+          await runTest(button.dataset.test);
+          status.textContent = "テスト終了。成績は変更していません。";
+        } catch (error) {
+          console.warn("ITQuiz: effect test failed", error);
+          status.textContent = error.message;
+        } finally {
+          buttons.forEach((item) => {
+            item.disabled = false;
+          });
+
+          button.focus();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
