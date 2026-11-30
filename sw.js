@@ -5,7 +5,7 @@
  * この版番号も必ず変更します。
  */
 const CACHE_PREFIX = "itquiz-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}2026-02`;
+const CACHE_NAME = `${CACHE_PREFIX}production-01`;
 
 // GitHub Pagesの /itquiz/ 配下を基準にします。
 const BASE_URL = new URL("./", self.location.href);
@@ -13,12 +13,13 @@ const BASE_URL = new URL("./", self.location.href);
 const APP_FILES = [
   "./index.html",
   "./theme.css?v=1",
-  "./questions.js?v=2",
-  "./storage.js?v=4",
+  "./questions.json",
+  "./questions-loader.js?v=1",
+  "./storage-production.js?v=1",
   "./effects.js?v=4",
   "./medals.js?v=5",
-  "./app.js?v=5",
-  "./achievements.js?v=2",
+  "./app.js?v=6",
+  "./achievements.js?v=3",
   "./pwa-register.js?v=1",
   "./manifest.webmanifest",
   "./icon.svg",
