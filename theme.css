@@ -1,0 +1,468 @@
+/* IT基礎クイズ：ポップゲームテーマ */
+
+:root {
+  color-scheme: light;
+  --ink: #29345e;
+  --muted: #596685;
+  --blue: #287bf5;
+  --purple: #9345ed;
+  --gold: #e78c00;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, #8beaff 0, transparent 38%),
+    radial-gradient(circle at 100% 20%, #d3b1ff 0, transparent 42%),
+    radial-gradient(circle at 0% 85%, #b2cfff 0, transparent 40%),
+    #edf0ff;
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 680px;
+  padding-top: 26px;
+}
+
+header {
+  padding: 6px 4px;
+}
+
+header h1 {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #5537bd;
+  font-size: clamp(1.9rem, 7vw, 2.7rem);
+  font-weight: 1000;
+  letter-spacing: -1px;
+  text-shadow: 0 3px 0 #fff;
+}
+
+.note {
+  color: var(--muted);
+}
+
+#home-title {
+  margin: 14px 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.status {
+  padding: 6px 12px;
+  border: 1px solid #fff;
+  border-radius: 30px;
+  background: #ffffffc9;
+  color: #526080;
+  font-weight: 700;
+}
+
+/* ホームの学習ステータス */
+/* JavaScriptが追加するスタイルより優先するためIDで指定 */
+#home-study {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 0 24px;
+  padding: 24px;
+  border: 3px solid #fff;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #5543e6, #9b44e8 70%, #c853d4);
+  box-shadow:
+    0 7px 0 #5d3bb1,
+    0 15px 25px #6743c62b;
+}
+
+#home-study::after {
+  content: "";
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  width: 170px;
+  height: 170px;
+  border: 25px solid #ffffff16;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#home-study .study-banner-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+  font-weight: 900;
+}
+
+#home-study .study-day-count {
+  color: #fff3a0;
+  font-size: 1.7em;
+  text-shadow: 0 3px 0 #713295;
+}
+
+#home-study .study-status {
+  border: 1px solid #ffe0a0;
+  border-radius: 30px;
+  background: #fff1cb;
+  color: #6b4405;
+}
+
+#home-study .study-status.done {
+  border-color: #c4f5dc;
+  background: #dcfff0;
+  color: #17583c;
+}
+
+#home-study .note {
+  position: relative;
+  z-index: 1;
+  color: #f2edff;
+}
+
+/* チャレンジカード */
+#home .mode-card {
+  --accent: var(--blue);
+  position: relative;
+  overflow: hidden;
+  margin: 26px 0;
+  padding: 23px 20px;
+  border: 3px solid #fff;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #fff, #e4f2ff);
+  box-shadow:
+    0 7px 0 #99b9e6,
+    0 15px 24px #364c8b1c;
+}
+
+#home .mode-card::after {
+  content: "";
+  position: absolute;
+  top: -42px;
+  right: -35px;
+  width: 135px;
+  height: 135px;
+  border: 22px solid #438cf312;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#home .mode-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  color: #2e4275;
+  font-size: clamp(1.1rem, 4.6vw, 1.35rem);
+  font-weight: 900;
+}
+
+#home .mode-card h3::before {
+  display: inline-block;
+  margin-right: 9px;
+  content: "🚀";
+}
+
+#home .mode-card:has(#start-genre) {
+  --accent: var(--purple);
+  background: linear-gradient(135deg, #fff, #f1e3ff);
+  box-shadow: 0 7px 0 #b28bdc, 0 15px 24px #6a368b1c;
+}
+
+#home .mode-card:has(#start-genre) h3::before {
+  content: "🎯";
+}
+
+#home .challenge-card {
+  --accent: var(--gold);
+  border-color: #fff4ba;
+  background: linear-gradient(125deg, #fffdf1, #ffe59b);
+  box-shadow:
+    0 7px 0 #d49b31,
+    0 0 25px #ffc63833;
+}
+
+#home .challenge-card h3::before {
+  content: "🏆";
+}
+
+#home .achievement-card {
+  --accent: #6261ce;
+  background: linear-gradient(135deg, #fff, #eae9ff);
+  box-shadow: 0 7px 0 #aaa8da;
+}
+
+#home .achievement-card h3::before {
+  content: "🏅";
+}
+
+/* 立体的なボタン */
+button {
+  min-height: 56px;
+  border: 2px solid #ffffff88;
+  border-radius: 16px;
+  background: linear-gradient(#ffffff20, transparent), #7560e5;
+  box-shadow: 0 5px 0 #5140aa;
+  font-weight: 900;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+#home .mode-card > button {
+  position: relative;
+  z-index: 1;
+  margin-top: 7px;
+  background:
+    linear-gradient(#ffffff30, transparent 60%),
+    var(--accent);
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--accent), #172849 35%);
+  text-shadow: 0 2px 2px #00000022;
+}
+
+button:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #606886;
+}
+
+button:disabled,
+#home .mode-card > button:disabled {
+  border-color: #e3e6ef;
+  background: #dce2ec;
+  color: #59636b;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button.secondary {
+  margin-top: 23px;
+  border: 2px solid #d9dff0;
+  background: #fff;
+  color: #596383;
+  box-shadow: 0 4px 0 #d3d9eb;
+}
+
+select {
+  min-height: 56px;
+  border: 2px solid #d9c6f4;
+  border-radius: 14px;
+  color: #47356b;
+  font-weight: 700;
+}
+
+/* 回答画面 */
+#quiz {
+  border: 3px solid #fff;
+  border-top: 8px solid #9861f2;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 8px 0 #b0b7e0, 0 18px 30px #5647a11f;
+}
+
+#mode-title {
+  margin-bottom: 15px;
+  color: #7750bd;
+  font-size: .95rem;
+}
+
+#progress {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #eee8ff;
+  color: #6942b6;
+  font-weight: 900;
+}
+
+#prompt {
+  margin-bottom: 22px;
+  color: #29345e;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+
+#options .option {
+  min-height: 66px;
+  margin: 15px 0;
+  padding: 16px 14px;
+  border: 2px solid #e0e5f3;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 0 #e4e8f4;
+  transition:
+    transform .12s ease,
+    border-color .12s ease,
+    background .12s ease;
+}
+
+#options .option span {
+  color: #344262;
+  font-weight: 700;
+}
+
+#options .option:has(input:checked) {
+  transform: translateY(-2px);
+  border-color: #9657ec;
+  background: linear-gradient(100deg, #f1e6ff, #faf7ff);
+  box-shadow: 0 5px 0 #ba91e9, 0 0 14px #a46fea22;
+}
+
+#options .option input {
+  accent-color: #9255e8;
+}
+
+#confirm {
+  margin-top: 22px;
+  min-height: 60px;
+}
+
+/* 結果画面 */
+#result {
+  border: 3px solid #fff;
+  border-top: 8px solid #9270e9;
+  border-radius: 26px;
+  box-shadow: 0 8px 0 #b0b7e0;
+}
+
+#result-title {
+  color: #6544ae;
+}
+
+#score {
+  padding: 23px 12px;
+  border: 2px solid #e5d8ff;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f5efff, #edf6ff);
+  color: #7147c5;
+  text-align: center;
+  font-size: clamp(1.5rem, 6.5vw, 2.4rem);
+  font-weight: 1000;
+}
+
+#reviews .review {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+#reviews .review-correct {
+  border-color: #9dd2ad;
+  border-left: 7px solid #36a565;
+  background: #edf9f0;
+}
+
+#reviews .review-incorrect {
+  border-color: #edaeb7;
+  border-left: 7px solid #dd6075;
+  background: #fff0f3;
+}
+
+#reviews .review h3 {
+  line-height: 1.8;
+}
+
+#result-message .best-record {
+  border: 2px solid #cbb8ef;
+  border-radius: 15px;
+  background: #f1eaff;
+  color: #5d3c96;
+}
+
+#result-message .new-record {
+  border: 2px solid #e1ad35;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #fff4ba, #ffdc80);
+  color: #795000;
+  box-shadow: 0 3px 0 #e5c16c;
+}
+
+/* 実績画面 */
+#achievements {
+  border: 3px solid #fff;
+  border-radius: 26px;
+  background: #fbfaff;
+  box-shadow: 0 8px 0 #b0b7e0;
+}
+
+#achievements .achievement-block {
+  padding: 18px;
+  border: 2px solid #dfd7f4;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #e8e2f3;
+}
+
+#achievements .achievement-summary {
+  border-radius: 12px;
+  background: #f0eaff;
+  color: #594080;
+}
+
+#achievements .achievement-badge {
+  border-radius: 15px;
+  background: #f0f1f6;
+}
+
+#achievements .achievement-badge.earned {
+  border-color: #dfbc62;
+  background: linear-gradient(135deg, #fffdf1, #ffedb0);
+  color: #6c4c0f;
+  box-shadow: 0 3px 0 #e5cd8d;
+}
+
+#achievements .achievement-badge.platinum.earned {
+  border-color: #b19ae5;
+  background: linear-gradient(
+    130deg,
+    #ffe3ef,
+    #fff1c9,
+    #ddf9ee,
+    #e1ecff,
+    #f0e0ff
+  );
+  color: #514077;
+  box-shadow: 0 3px 0 #cbb7eb;
+}
+
+#achievements .achievement-progress {
+  accent-color: #9260df;
+}
+
+/* その他 */
+#home > .card {
+  margin-top: 28px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  background: #ffffffb8;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #155fcc;
+  outline-offset: 5px;
+}
+
+@media (max-width: 380px) {
+  main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  #home .mode-card,
+  #quiz,
+  #result,
+  #achievements {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  #home-study {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
