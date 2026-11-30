@@ -135,7 +135,10 @@
     );
   }
 
-  function validateSession(session) {
+  function validateSession(
+    session,
+    { allowIncompleteChallenge = false } = {}
+  ) {
     if (
       !isObject(session) ||
       typeof session.id !== "string" ||
@@ -216,8 +219,19 @@
       throw new Error("不正解になった後の回答が含まれています。");
     }
 
-    // 途中でやめた回は、今回の段階では完了成績として保存しません。
-    if (firstWrongIndex === -1 && answeredCount !== 100) {
+    /*
+     * 完了成績として保存する場合は、不正解または100問正解が必要です。
+     * 回答途中の保存処理から明示的に指定した場合だけ、
+     * 全問正解のまま進行中の回も検証を通します。
+     *
+     * 不正解後に回答が続いていないかどうかは、
+     * 上の共通処理で必ず検証します。
+     */
+    if (
+      !allowIncompleteChallenge &&
+      firstWrongIndex === -1 &&
+      answeredCount !== 100
+    ) {
       throw new Error("この100問チャレンジはまだ終了していません。");
     }
   }
