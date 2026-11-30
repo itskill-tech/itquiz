@@ -768,6 +768,47 @@ h1 {
     display: none !important;
   }
 }
+  /* カットイン調整：ゴールドメダル用 */
+.cutscene-band {
+  border-top-color: #fff8d0;
+  border-bottom-color: #fff8d0;
+  background: linear-gradient(
+    100deg,
+    #9e580b,
+    #e5aa24 25%,
+    #fff0a2 50%,
+    #e5aa24 75%,
+    #9e580b
+  );
+  box-shadow:
+    0 0 40px #ffd36599,
+    0 12px 0 #120b2866;
+}
+
+.cutscene-band strong {
+  color: #fffdf0;
+  text-shadow:
+    0 2px 0 #8c500b,
+    0 4px 3px #60320599;
+}
+
+.cutscene-band small {
+  color: #4d2a05;
+  font-weight: 1000;
+}
+
+.cutscene[data-phase="cutin"] .cutscene-band {
+  animation-duration: 1s;
+}
+
+.cutscene[data-phase="cutin"] .cutscene-lines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 23px,
+    #ffdc8644 24px 26px,
+    transparent 27px 46px
+  );
+}
 </style>
 </head>
 <body>
@@ -1058,15 +1099,13 @@ function showCelebration() {
   setPhase("gather", "新たな実績の獲得演出です。");
   skipButton.focus();
 
+  // 予兆の文字を見せる時間：約2秒
   scheduleEffect(() => {
     setPhase("cutin", "新たな実績、解放！");
-  }, 650);
+  }, 2000);
 
-  scheduleEffect(() => {
-    setPhase("mystery", "獲得したメダルを公開します。");
-  }, 1550);
-
-  scheduleEffect(revealCelebration, 2600);
+  // カットイン約1秒の後、そのままメダル公開
+  scheduleEffect(revealCelebration, 3000);
 }
 
 function revealCelebration() {
