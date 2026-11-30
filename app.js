@@ -165,11 +165,46 @@
     window.scrollTo(0, 0);
   }
 
+  /*
+   * 回答途中で獲得した連続学習メダルを、
+   * ホームへ戻った後にまとめて表示します。
+   */
+  async function showPendingStudyAwards() {
+    const effects = window.ITQUIZ_EFFECTS;
+
+    // 表示機能がない場合は、保留分を取り出しません。
+    if (
+      !storage ||
+      typeof storage.takePendingStudyAwards !== "function" ||
+      !effects ||
+      typeof effects.playMedals !== "function"
+    ) {
+      return;
+    }
+
+    try {
+      const awards = storage.takePendingStudyAwards();
+
+      if (awards.length === 0) return;
+
+      await effects.playMedals(awards);
+    } catch (error) {
+      console.warn(
+        "ITQuiz: pending study medal celebration failed",
+        error
+      );
+    }
+  }
+
+  
   function goHome() {
     session = null;
     clearError();
     showScreen(home);
     focusHeading("home-title");
+
+    // 回答中には出さず、ホームに戻ってから表示します。
+    void showPendingStudyAwards();
   }
 
   function modeTitle() {
