@@ -327,6 +327,49 @@
     return article;
   }
 
+  /*
+   * 100問で10問以上の回答を確定したら、
+   * 終了前でも学習日を保存します。
+   * 回答数や自己ベストの保存とは分けて扱います。
+   */
+  function saveChallengeStudyDay() {
+    if (
+      !session ||
+      session.mode !== "challenge" ||
+      session.answers.length < 10
+    ) {
+      return;
+    }
+
+    try {
+      if (
+        !storage ||
+        typeof storage.recordChallengeStudyDay !== "function"
+      ) {
+        throw new Error("学習日の途中保存機能が未接続です。");
+      }
+
+      const saved = storage.recordChallengeStudyDay(session);
+
+      if (!saved || !saved.ok) {
+        showError(
+          saved && saved.message
+            ? saved.message
+            : "学習日を保存できませんでした。"
+        );
+      }
+    } catch (error) {
+      console.warn("ITQuiz: study day save failed", error);
+
+      showError(
+        "学習日を途中保存できませんでした。" +
+        "このまま終了せずにページを閉じると、" +
+        "今回の学習日が記録されない可能性があります。"
+      );
+    }
+  }
+
+  
   function saveSession() {
     if (!storage) {
       return {
@@ -494,6 +537,9 @@
       session.correctCount++;
     }
 
+    // 不正解で終了する場合も含め、回答確定後に保存します。
+    saveChallengeStudyDay();
+
     if (session.mode === "challenge" && !correct) {
       finishChallenge(question);
       return;
@@ -534,12 +580,16 @@
   });
 
   get("quit").addEventListener("click", () => {
-    if (
-      window.confirm(
-        "この回をやめてホームへ戻りますか？" +
-        "途中の回答は保存されません。"
-      )
-    ) {
+    const message =
+      session && session.mode === "challenge"
+        ? "この回をやめてホームへ戻りますか？" +
+          "途中の回答・連続正解記録は保存されません。" +
+          "10問以上回答して学習日の保存が成功していれば、" +
+          "学習日は残ります。"
+        : "この回をやめてホームへ戻りますか？" +
+          "途中の回答は保存されません。";
+
+    if (window.confirm(message)) {
       goHome();
     }
   });
