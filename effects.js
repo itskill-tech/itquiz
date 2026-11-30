@@ -328,7 +328,13 @@
   }
 
   async function playMedals(awards, options = {}) {
-    if (busy || !Array.isArray(awards) || awards.length === 0) {
+    const challengeCleared = options.challengeCleared === true;
+
+    if (
+      busy ||
+      !Array.isArray(awards) ||
+      (awards.length === 0 && !challengeCleared)
+    ) {
       return false;
     }
 
@@ -340,17 +346,20 @@
         typeof award.condition === "string"
     );
 
-    if (valid.length === 0) return false;
+    if (valid.length === 0 && !challengeCleared) return false;
 
     busy = true;
     installStyles();
 
-    const highest = valid.reduce(
-      (best, award) =>
-        palettes[award.tier].rank > palettes[best.tier].rank
-          ? award
-          : best
-    );
+    // 100問クリアは、取得済みメダルの有無にかかわらず虹色演出。
+    const highest = challengeCleared
+      ? { tier: "platinum" }
+      : valid.reduce(
+          (best, award) =>
+            palettes[award.tier].rank > palettes[best.tier].rank
+              ? award
+              : best
+        );
 
     const palette = palettes[highest.tier];
     const previousFocus = document.activeElement;
@@ -408,17 +417,50 @@
         "font-size:1.6rem;font-weight:1000;";
     }
     
-    const medal = add(content, "div", "★", "qe-medal");
+    const medal = add(
+      content,
+      "div",
+      challengeCleared ? "🏆" : "★",
+      "qe-medal"
+    );
+
     medal.setAttribute("aria-hidden", "true");
 
-    add(
-      content,
-      "p",
-      valid.length === 1
-        ? `${palette.name}メダル獲得！`
-        : `${valid.length}個のメダルを獲得！`,
-      "qe-title"
-    );
+    if (challengeCleared) {
+      medal.style.cssText =
+        "width:min(62vw,250px);" +
+        "font-size:8rem;" +
+        "box-shadow:0 0 0 9px #fff1ab," +
+        "0 0 95px #e8bcff,inset 0 0 0 5px #ffffff88;";
+
+      const complete = add(
+        content,
+        "p",
+        "100 / 100 COMPLETE!"
+      );
+
+      complete.style.cssText =
+        "margin:24px 0;color:#fff1a3;" +
+        "font-size:clamp(1.3rem,6vw,2rem);" +
+        "font-weight:1000;text-shadow:0 0 20px #ffd36588;";
+
+      add(
+        content,
+        "p",
+        "100問連続正解！ 完全制覇！"
+      );
+    }
+
+    if (valid.length > 0) {
+      add(
+        content,
+        "p",
+        valid.length === 1
+          ? `${palettes[valid[0].tier].name}メダル獲得！`
+          : `${valid.length}個のメダルを獲得！`,
+        "qe-title"
+      );
+    }
 
     for (const award of valid) {
       const item = add(content, "div", null, "qe-award");
@@ -512,7 +554,11 @@
           ? ["#ff9bcf","#ffe591","#9ef3cb","#9edbff","#c5a4ff"]
           : [palette.accent,"#fff3bd","#ffffff","#be9bff"];
 
-        const count = highest.tier === "platinum" ? 120 : 90;
+        const count = challengeCleared
+          ? 160
+          : highest.tier === "platinum"
+            ? 120
+            : 90;
 
         for (let i = 0; i < count; i++) {
           const piece = add(
@@ -590,8 +636,21 @@
 
         const band = add(stage, "div", null, "qe-band");
 
-        add(band, "small", "ACHIEVEMENT UNLOCKED");
-        add(band, "strong", "新たな実績、解放！");
+        add(
+          band,
+          "small",
+          challengeCleared
+            ? "ULTIMATE CHALLENGE COMPLETE"
+            : "ACHIEVEMENT UNLOCKED"
+        );
+
+        add(
+          band,
+          "strong",
+          challengeCleared
+            ? "100問連続、完全制覇！"
+            : "新たな実績、解放！"
+        );
       }, 3000);
 
       // カットイン約2秒の後、獲得内容を公開します。
