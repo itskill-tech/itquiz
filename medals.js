@@ -145,6 +145,52 @@
     return awards;
   }
 
+  /*
+   * 回答途中で獲得した連続学習メダルを一時保留します。
+   * 回答中には演出せず、終了時やホーム復帰時に渡します。
+   */
+  const pendingStudyAwards = [];
+
+  function takePendingStudyAwards() {
+    return pendingStudyAwards.splice(0);
+  }
+
+  function recordChallengeStudyDay(session) {
+    const before = originalStorage.getState();
+
+    const result = originalStorage.recordChallengeStudyDay(session);
+
+    if (!result.ok || !result.studyDayAdded) {
+      return result;
+    }
+
+    try {
+      const awards = detectNewAwards(before, result.state);
+
+      for (const award of awards) {
+        const alreadyPending = pendingStudyAwards.some(
+          (item) =>
+            item.tier === award.tier &&
+            item.title === award.title &&
+            item.condition === award.condition
+        );
+
+        if (!alreadyPending) {
+          pendingStudyAwards.push(award);
+        }
+      }
+    } catch (error) {
+      // 演出判定の問題で、学習日の保存を失敗扱いにしません。
+      console.warn(
+        "ITQuiz: study medal detection failed",
+        error
+      );
+    }
+
+    return result;
+  }
+
+  
   function recordCompletedSession(session) {
     const before = originalStorage.getState();
 
