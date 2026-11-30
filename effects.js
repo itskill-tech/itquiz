@@ -395,6 +395,19 @@
     );
     congrats.id = "qe-congrats";
 
+    // 満点とメダルを同時達成した場合は、この画面にまとめます。
+    if (options.perfectTen === true) {
+      const perfect = add(
+        content,
+        "p",
+        "10 / 10 PERFECT!"
+      );
+
+      perfect.style.cssText =
+        "margin:20px 0 0;color:#fff0a5;" +
+        "font-size:1.6rem;font-weight:1000;";
+    }
+    
     const medal = add(content, "div", "★", "qe-medal");
     medal.setAttribute("aria-hidden", "true");
 
@@ -586,7 +599,86 @@
     });
   }
 
+  // 10問満点：結果確認を妨げない短い紙吹雪。
+  function playPerfect() {
+    if (busy) return;
+
+    const score = document.getElementById("score");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // 動きを減らす場合も、達成内容は文字で伝えます。
+    if (score) {
+      score.textContent = "10 / 10 PERFECT!";
+    }
+
+    if (reduceMotion) return;
+
+    const layer = document.createElement("div");
+
+    layer.setAttribute("aria-hidden", "true");
+    layer.style.cssText =
+      "position:fixed;inset:0;z-index:100;" +
+      "overflow:hidden;pointer-events:none;";
+
+    document.body.append(layer);
+
+    const colors = [
+      "#ffd35e",
+      "#a779f5",
+      "#54c9ff",
+      "#ff86b8",
+      "#6addae"
+    ];
+
+    const animations = [];
+
+    for (let i = 0; i < 65; i++) {
+      const piece = document.createElement("i");
+
+      piece.style.cssText =
+        "position:absolute;top:-25px;" +
+        "width:9px;height:16px;border-radius:2px;";
+
+      piece.style.left = Math.random() * 100 + "%";
+      piece.style.background = colors[i % colors.length];
+
+      layer.append(piece);
+
+      animations.push(
+        piece.animate(
+          [
+            {
+              transform: "translate(0,-20px) rotate(0deg)",
+              opacity: 1
+            },
+            {
+              transform:
+                `translate(${Math.random() * 120 - 60}px,` +
+                `${window.innerHeight + 60}px) rotate(` +
+                `${Math.random() * 600 - 300}deg)`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: 1400 + Math.random() * 500,
+            delay: Math.random() * 200,
+            easing: "cubic-bezier(.15,.4,.65,1)",
+            fill: "both"
+          }
+        )
+      );
+    }
+
+    window.setTimeout(() => {
+      animations.forEach((animation) => animation.cancel());
+      layer.remove();
+    }, 2300);
+  }
+
   window.ITQUIZ_EFFECTS = Object.freeze({
-    playMedals
+    playMedals,
+    playPerfect
   });
 })();
