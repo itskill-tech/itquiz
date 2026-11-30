@@ -158,7 +158,12 @@
     try {
       const awards = detectNewAwards(before, result.state);
 
-      if (awards.length > 0) {
+      const perfectTen =
+        session.mode !== "challenge" &&
+        result.answeredCount === 10 &&
+        result.correctCount === 10;
+
+      if (awards.length > 0 || perfectTen) {
         /*
          * app.jsが結果画面を作り終えた後に演出を開始します。
          * メダルが複数あっても、1つの演出にまとめます。
@@ -171,13 +176,20 @@
             return;
           }
 
-          effects.playMedals(awards, {
-            newChallengeRecord:
-              result.newChallengeRecord === true,
-            challengeCorrectCount: result.correctCount
-          }).catch((error) => {
-            console.warn("ITQuiz: medal effect failed", error);
-          });
+          if (awards.length > 0) {
+            // 新規メダルがあれば、満点・記録更新も同じ画面に。
+            effects.playMedals(awards, {
+              perfectTen,
+              newChallengeRecord:
+                result.newChallengeRecord === true,
+              challengeCorrectCount: result.correctCount
+            }).catch((error) => {
+              console.warn("ITQuiz: medal effect failed", error);
+            });
+          } else if (perfectTen) {
+            // 満点だけなら、結果画面に短い紙吹雪。
+            effects.playPerfect();
+          }
         }, 150);
       }
     } catch (error) {
