@@ -202,7 +202,12 @@
     }
 
     try {
-      const awards = detectNewAwards(before, result.state);
+      const completedAwards = detectNewAwards(before, result.state);
+
+      const awards = [
+        ...takePendingStudyAwards(),
+        ...completedAwards
+      ];
 
       const perfectTen =
         session.mode !== "challenge" &&
@@ -255,6 +260,8 @@
   window.ITQUIZ_STORAGE = Object.freeze({
     getState: () => originalStorage.getState(),
     getLoadError: () => originalStorage.getLoadError(),
-    recordCompletedSession
+    recordCompletedSession,
+    recordChallengeStudyDay,
+    takePendingStudyAwards
   });
 })();
