@@ -318,7 +318,7 @@
     progress.value = value;
     progress.setAttribute(
       "aria-label",
-      `${title}、次のバッジまで${value} / ${target}`
+      `${title}、次のメダルまで${value} / ${target}`
     );
 
     return block;
@@ -337,7 +337,7 @@
     });
   }
 
-  function renderAchievements() {
+  async function renderAchievements() {
     panel.replaceChildren();
 
     const heading = add(panel, "h2", "実績確認");
@@ -345,13 +345,29 @@
     heading.tabIndex = -1;
 
     let state;
+    let questionData = window.ITQUIZ_DATA;
 
     try {
+      if (window.ITQUIZ_DATA_READY !== undefined) {
+        const loaded = await window.ITQUIZ_DATA_READY;
+
+        if (!loaded || !loaded.ok) {
+          throw new Error(
+            loaded && loaded.message
+              ? loaded.message
+              : "問題データを読み込めませんでした。"
+          );
+        }
+
+        questionData = loaded.data;
+      }
+
       state = readState();
     } catch (error) {
       add(panel, "p", error.message, "save-warning");
       addBackButton();
-      heading.focus();
+
+      if (!panel.hidden) heading.focus();
       return;
     }
 
@@ -360,7 +376,7 @@
     add(
       panel,
       "p",
-      "この端末・このブラウザーに保存したダミー版の成績です。",
+      "この端末・このブラウザーに保存した成績です。",
       "note"
     );
 
@@ -419,7 +435,7 @@
     );
 
     const genres = new Set([
-      ...(window.ITQUIZ_DATA?.questions || []).map(
+      ...(questionData?.questions || []).map(
         (question) => question.genre
       ),
       ...Object.keys(state.genres)
@@ -525,7 +541,7 @@
       "完了した回だけを対象に、今回の機能追加後から集計します。" +
       "回数が足りない場合は、記録のある回数分で計算します。" +
       "途中でやめた回は含みません。" +
-      "ジャンル別の連続満点バッジも、そのジャンルの10問モードで判定します。",
+      "ジャンル別の連続満点メダルも、そのジャンルの10問モードで判定します。",
       "note"
     );
 
