@@ -171,7 +171,11 @@
             return;
           }
 
-          effects.playMedals(awards).catch((error) => {
+          effects.playMedals(awards, {
+            newChallengeRecord:
+              result.newChallengeRecord === true,
+            challengeCorrectCount: result.correctCount
+          }).catch((error) => {
             console.warn("ITQuiz: medal effect failed", error);
           });
         }, 150);
