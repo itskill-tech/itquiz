@@ -165,6 +165,385 @@ h1{font-size:1.75rem;line-height:1.4;margin:26px 0 8px}
   *,*::before,*::after{animation:none!important}
   .confetti{display:none}
 }
+  /* ===== ド派手なクイズゲーム版：ここから ===== */
+
+body {
+  background:
+    radial-gradient(circle at 0% 0%, #5eeaff 0, transparent 38%),
+    radial-gradient(circle at 100% 20%, #ca9cff 0, transparent 42%),
+    radial-gradient(circle at 0% 80%, #8bbcff 0, transparent 40%),
+    #e8edff;
+}
+
+main {
+  padding-top: 22px;
+}
+
+.logo {
+  color: #293474;
+  font-size: 2rem;
+  font-weight: 1000;
+  letter-spacing: -2px;
+  text-shadow: 0 3px 0 white;
+}
+
+.logo span {
+  color: #8051ee;
+}
+
+.tag {
+  border: 2px solid white;
+  background: #ffffffb8;
+}
+
+h1 {
+  color: #27326c;
+  font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+  font-weight: 1000;
+  letter-spacing: -1px;
+  text-shadow: 0 3px 0 #ffffff;
+}
+
+.streak {
+  border: 3px solid #ffffff;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #5442e9, #a53cf0 65%, #df59cb);
+  box-shadow:
+    0 7px 0 #4830a9,
+    0 16px 30px #6743c64d,
+    inset 0 2px 0 #ffffff66;
+}
+
+.days strong {
+  color: #fff49c;
+  font-size: 3.6rem;
+  text-shadow: 0 4px 0 #713295;
+}
+
+.done {
+  border: 1px solid #ffffff77;
+  background: #ffffff30;
+}
+
+.section-title {
+  margin-top: 34px;
+  color: #343474;
+  font-size: 1.2rem;
+}
+
+.mode {
+  --accent: #287bf5;
+  position: relative;
+  overflow: hidden;
+  margin: 24px 0;
+  padding: 22px 18px;
+  border: 3px solid white;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ffffff, #e4f2ff);
+  box-shadow:
+    0 8px 0 #92b8ec,
+    0 16px 24px #364c8b25,
+    inset 0 0 0 2px #cfe5ff;
+}
+
+.mode::after {
+  content: "";
+  position: absolute;
+  top: -35px;
+  right: -35px;
+  width: 135px;
+  height: 135px;
+  border: 22px solid #438cf312;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mode.purple {
+  --accent: #9345ed;
+  background: linear-gradient(135deg, #ffffff, #f1e3ff);
+  box-shadow: 0 8px 0 #b58bdf, 0 16px 24px #6a368b25;
+}
+
+.mode.gold {
+  --accent: #e78c00;
+  border-color: #fff4ba;
+  background: linear-gradient(125deg, #fffdf1, #ffe59b);
+  box-shadow:
+    0 8px 0 #d49b31,
+    0 0 28px #ffc63855,
+    0 18px 28px #a8781525;
+}
+
+.mode h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 1.2rem;
+  color: #29335c;
+}
+
+.mode small {
+  font-size: .73rem;
+  letter-spacing: 1.5px;
+}
+
+.icon {
+  width: 62px;
+  height: 62px;
+  border: 2px solid white;
+  background: linear-gradient(135deg, #d2f2ff, #a5cfff);
+  box-shadow: 0 4px 0 #83ace0;
+  font-size: 2.2rem;
+  transform: rotate(-7deg);
+}
+
+.purple .icon {
+  background: linear-gradient(135deg, #edddff, #d1afff);
+  box-shadow: 0 4px 0 #b28bdc;
+}
+
+.gold .icon {
+  background: linear-gradient(135deg, #fff4bc, #ffd05a);
+  box-shadow: 0 4px 0 #ce9c29;
+}
+
+.play {
+  position: relative;
+  z-index: 1;
+  min-height: 58px;
+  border: 2px solid #ffffff77;
+  border-radius: 17px;
+  background:
+    linear-gradient(#ffffff33, transparent 55%),
+    var(--accent);
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--accent), #172849 35%),
+    0 10px 16px #29345e20;
+  font-size: 1rem;
+  text-shadow: 0 2px 2px #00000033;
+}
+
+.play:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #58628a;
+}
+
+.tool {
+  border: 2px solid white;
+  background: linear-gradient(135deg, white, #f1eaff);
+  box-shadow: 0 5px 0 #b9b8e4;
+}
+
+.question {
+  border: 3px solid white;
+  border-top: 9px solid #9861f2;
+  border-radius: 27px;
+  box-shadow: 0 9px 0 #b0b7e0, 0 18px 32px #5647a12b;
+}
+
+.q-head {
+  color: #7e42dd;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+}
+
+.track {
+  height: 13px;
+  padding: 2px;
+  background: #e9e4f8;
+}
+
+.track div {
+  background: linear-gradient(90deg, #53bdff, #a05cff);
+  box-shadow: 0 0 10px #9968ed55;
+}
+
+.question h2 {
+  margin: 24px 0;
+  color: #29345e;
+  font-size: 1.25rem;
+}
+
+.answer {
+  min-height: 66px;
+  border-width: 2px;
+  box-shadow: 0 4px 0 #e0e5f3;
+  font-weight: 700;
+}
+
+.answer b {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: #e5edff;
+  font-size: 1.2rem;
+}
+
+.answer.selected {
+  border-color: #9657ec;
+  background: linear-gradient(100deg, #f1e6ff, #faf7ff);
+  box-shadow: 0 4px 0 #ba91e9, 0 0 14px #a46fea22;
+}
+
+.answer.selected b {
+  background: linear-gradient(135deg, #ab73fb, #7741d8);
+  box-shadow: 0 3px 0 #6634b6;
+}
+
+/* お祝い画面：暗い舞台と金色の光で強く切り替える */
+.overlay {
+  background:
+    radial-gradient(ellipse at 50% 40%, #70329b 0, #29104f 48%, #100c27 100%);
+}
+
+.celebration {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.celebration::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10px -5px;
+  border: 2px solid #ffe79788;
+  border-radius: 28px;
+  box-shadow:
+    0 0 25px #ffc94d44,
+    inset 0 0 30px #ffc94d18;
+  pointer-events: none;
+}
+
+.rays {
+  top: 245px;
+  width: 850px;
+  height: 850px;
+  max-width: 190vw;
+  max-height: 190vw;
+  background: repeating-conic-gradient(
+    #ffdf8244 0deg 9deg,
+    transparent 9deg 22.5deg
+  );
+  animation-duration: 45s;
+}
+
+.congrats {
+  position: relative;
+  font-size: clamp(1.1rem, 5.5vw, 1.65rem);
+  font-weight: 1000;
+  letter-spacing: .5px;
+  color: #fff1a3;
+  text-shadow:
+    0 2px 0 #c18a22,
+    0 4px 0 #85500c,
+    0 0 20px #ffc34caa;
+  animation: title-arrive .65s cubic-bezier(.2, 1.4, .5, 1) both;
+}
+
+.award-label {
+  margin-top: 18px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.medal-wrap {
+  width: 210px;
+  margin-top: 40px;
+}
+
+.medal-wrap::before,
+.medal-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 255px;
+  height: 255px;
+  border: 2px solid #ffe696aa;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 22px #ffda6844;
+  pointer-events: none;
+}
+
+.medal-wrap::after {
+  width: 290px;
+  height: 290px;
+  border: 2px dashed #ffe69688;
+  animation: rotate 30s linear infinite;
+}
+
+.medal {
+  width: 210px;
+  height: 210px;
+  border-width: 12px;
+  background: linear-gradient(
+    135deg,
+    #fff9d2 0%,
+    #ffe786 23%,
+    #eeb729 47%,
+    #fff0a0 64%,
+    #c78212 100%
+  );
+  box-shadow:
+    0 0 0 8px #ce8f1e,
+    0 0 0 12px #ffeaa0,
+    0 0 75px #ffd96caa,
+    inset 0 0 0 6px #d49620;
+  font-size: 6.5rem;
+}
+
+.ribbon {
+  top: 155px;
+  height: 115px;
+  background: linear-gradient(90deg, #b94eff, #7844d8);
+}
+
+.celebration h2 {
+  margin-top: 67px;
+  color: #fff1ac;
+  font-size: clamp(1.4rem, 6.5vw, 1.9rem);
+  font-weight: 1000;
+  text-shadow: 0 3px 0 #7a4212, 0 0 20px #ffcf6355;
+}
+
+.condition {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #ffffff44;
+  border-radius: 30px;
+  background: #ffffff12;
+  color: white;
+  font-weight: 700;
+}
+
+.celebration .play {
+  border-color: #fff2ae;
+  background: linear-gradient(#ffe99b, #ffbf39);
+  color: #60380b;
+  text-shadow: none;
+  box-shadow: 0 6px 0 #ad6b18, 0 0 25px #ffca4b44;
+}
+
+.confetti {
+  width: 12px;
+  height: 20px;
+  box-shadow: 0 0 5px #ffffff44;
+}
+
+@keyframes title-arrive {
+  from { transform: translateY(-25px) scale(.7); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+  }
+}
+
+/* ===== ド派手なクイズゲーム版：ここまで ===== */
 </style>
 </head>
 <body>
@@ -317,7 +696,7 @@ function showCelebration() {
   document.body.style.overflow = "hidden";
 
   const colors = ["#ffd66e","#b59aff","#75dcfa","#ff91bb","#ffffff"];
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 100; i++) {
     const piece = document.createElement("i");
     piece.className = "confetti";
     piece.setAttribute("aria-hidden", "true");
