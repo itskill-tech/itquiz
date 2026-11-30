@@ -567,7 +567,7 @@
   window.addEventListener("storage", (event) => {
     if (
       event.key !== null &&
-      event.key !== "itquiz.practice.progress.v1"
+      event.key !== "itquiz.progress.v1"
     ) {
       return;
     }
