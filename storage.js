@@ -394,9 +394,98 @@
     };
   }
 
+  /*
+   * 100問チャレンジの途中で、学習日だけを保存します。
+   *
+   * ・10問以上の確定回答が対象
+   * ・完了回数、累計回答数、自己ベストは変更しない
+   * ・同じ日がすでに保存されている場合は書き込まない
+   * ・保存失敗時はメモリー上のstateも変更しない
+   */
+  function recordChallengeStudyDay(session) {
+    try {
+      validateSession(session, {
+        allowIncompleteChallenge: true
+      });
+
+      if (session.mode !== "challenge") {
+        throw new Error(
+          "この保存処理は100問チャレンジ専用です。"
+        );
+      }
+    } catch (error) {
+      return {
+        ok: false,
+        message: error.message
+      };
+    }
+
+    if (loadError) {
+      return {
+        ok: false,
+        message: loadError
+      };
+    }
+
+    const answeredCount = session.answers.length;
+
+    if (answeredCount < 10) {
+      return {
+        ok: true,
+        studyDayAdded: false,
+        answeredCount,
+        state: getState()
+      };
+    }
+
+    const today = localDateKey();
+
+    if (state.studyDates.includes(today)) {
+      return {
+        ok: true,
+        studyDayAdded: false,
+        answeredCount,
+        state: getState()
+      };
+    }
+
+    const next = clone(state);
+
+    next.studyDates.push(today);
+    next.studyDates.sort();
+    next.updatedAt = new Date().toISOString();
+
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(next)
+      );
+    } catch (error) {
+      console.warn("ITQuiz: study day save failed", error);
+
+      return {
+        ok: false,
+        message:
+          "学習日を端末内に保存できませんでした。" +
+          "ブラウザーの保存設定や空き容量を確認してください。"
+      };
+    }
+
+    state = next;
+
+    return {
+      ok: true,
+      studyDayAdded: true,
+      answeredCount,
+      state: getState()
+    };
+  }
+
+  
   window.ITQUIZ_STORAGE = Object.freeze({
     getState,
     recordCompletedSession,
+    recordChallengeStudyDay,
     getLoadError: () => loadError
   });
 })();
