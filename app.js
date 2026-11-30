@@ -40,6 +40,94 @@
     return copy;
   }
 
+  /*
+   * ジャンル別10問：
+   * 現在の連続満点記録で未出題のポイントから、
+   * まず異なるポイントを1つずつ優先して選びます。
+   *
+   * pointは変換せず、問題データに入っている文字列を使います。
+   * 足りない分は残りの問題から補い、最後に表示順を混ぜます。
+   */
+  function selectGenreQuestions(candidates, genre, count) {
+    let seenPoints = new Set();
+
+    if (storage) {
+      if (storage.getLoadError()) {
+        throw new Error(
+          "保存済みの成績を読み込めないため、" +
+          "学習ポイントの出題履歴を確認できません。" +
+          "ジャンル別チャレンジの開始を停止しました。"
+        );
+      }
+
+      const state = storage.getState();
+      const record = Object.hasOwn(state.genres, genre)
+        ? state.genres[genre]
+        : null;
+
+      // 連続満点が0の場合は、新しい記録として開始します。
+      if (record && record.currentPerfectStreak > 0) {
+        if (!Array.isArray(record.seenPointsInStreak)) {
+          throw new Error(
+            "学習ポイントの出題履歴を確認できません。" +
+            "保存データを保護するため、開始を停止しました。"
+          );
+        }
+
+        seenPoints = new Set(record.seenPointsInStreak);
+      }
+    }
+
+    const unseenGroups = new Map();
+
+    for (const question of candidates) {
+      const point = question.point;
+
+      if (
+        typeof point !== "string" ||
+        point.length === 0 ||
+        seenPoints.has(point)
+      ) {
+        continue;
+      }
+
+      if (!unseenGroups.has(point)) {
+        unseenGroups.set(point, []);
+      }
+
+      unseenGroups.get(point).push(question);
+    }
+
+    const selected = [];
+    const selectedIds = new Set();
+
+    // ポイント自体の順番もランダムにします。
+    for (const group of shuffled([...unseenGroups.values()])) {
+      if (selected.length >= count) break;
+
+      const question = group[
+        Math.floor(Math.random() * group.length)
+      ];
+
+      selected.push(question);
+      selectedIds.add(question.id);
+    }
+
+    // 未出題ポイントだけで足りない分を補います。
+    const remaining = shuffled(
+      candidates.filter(
+        (question) => !selectedIds.has(question.id)
+      )
+    );
+
+    selected.push(
+      ...remaining.slice(0, count - selected.length)
+    );
+
+    return shuffled(selected);
+  }
+
+  
   function makeSessionId() {
     if (
       window.crypto &&
@@ -113,11 +201,27 @@
       return;
     }
 
+    let selectedQuestions;
+
+    try {
+      selectedQuestions = mode === "genre"
+        ? selectGenreQuestions(candidates, genre, requiredCount)
+        : shuffled(candidates).slice(0, requiredCount);
+    } catch (error) {
+      console.warn("ITQuiz: question selection failed", error);
+
+      showError(
+        error.message ||
+        "出題する問題を選択できませんでした。"
+      );
+      return;
+    }
+
     session = {
       id: makeSessionId(),
       mode,
       genre,
-      questions: shuffled(candidates).slice(0, requiredCount),
+      questions: selectedQuestions,
       answers: [],
       index: 0,
       correctCount: 0,
@@ -488,7 +592,9 @@
     get("start-genre").disabled = count < 10;
 
     get("genre-note").textContent = count >= 10
-      ? `${count}問から、問題IDの重複なしで10問出題します。`
+      ? `${count}問から、問題IDの重複なしで10問出題します。` +
+        "現在の連続満点記録で、まだ出題されていない" +
+        "学習ポイントを優先します。"
       : `このジャンルは${count}問です。開始には10問必要です。`;
   }
 
