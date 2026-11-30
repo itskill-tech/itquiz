@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6557ed">
+<title>ITクイズ｜デザイン見本</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;color:#263354;
+  font-family:system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 5% 5%,#cbeaff,transparent 38%),
+    radial-gradient(circle at 95% 45%,#ece0ff,transparent 45%),
+    #f3f6ff;
+  line-height:1.6;
+}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #1b65ce;outline-offset:5px}
+main{max-width:520px;margin:auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:1.45rem;font-weight:950;letter-spacing:-1px}
+.logo span{color:#7460ec}
+.tag{
+  padding:5px 10px;background:white;border-radius:30px;
+  color:#65718e;font-size:.75rem;font-weight:800;
+}
+h1{font-size:1.75rem;line-height:1.4;margin:26px 0 8px}
+.sub{font-size:.88rem;color:#687594;margin:0 0 20px}
+.streak{
+  position:relative;overflow:hidden;
+  padding:22px;border-radius:24px;color:white;
+  background:linear-gradient(120deg,#6556ea,#9170f7);
+  box-shadow:0 12px 28px #7560e536;
+}
+.streak:after{
+  content:"";position:absolute;right:-24px;top:-45px;
+  width:170px;height:170px;border:26px solid #ffffff15;
+  border-radius:50%;pointer-events:none;
+}
+.eyebrow{font-size:.75rem;font-weight:900;letter-spacing:2px}
+.days{font-size:1.1rem;font-weight:800;margin:5px 0 12px}
+.days strong{font-size:2.7rem;line-height:1.2}
+.done{
+  display:inline-block;padding:5px 12px;border-radius:30px;
+  background:#ffffff26;font-size:.82rem;font-weight:800;
+}
+.section-title{margin:28px 0 12px;font-size:1rem;font-weight:900}
+.mode{
+  --accent:#4586ef;
+  margin:16px 0;padding:19px;background:white;
+  border:2px solid #fff;border-radius:24px;
+  box-shadow:0 7px 0 #dfe7f5,0 12px 24px #4053850b;
+}
+.mode.purple{--accent:#8a60e8}
+.mode.gold{
+  --accent:#dc870d;background:linear-gradient(125deg,#fff,#fff7de);
+  border-color:#ffe4a0;
+}
+.mode-head{display:flex;align-items:center;gap:13px}
+.icon{
+  display:grid;place-items:center;flex-shrink:0;
+  width:52px;height:52px;border-radius:17px;
+  background:#edf4ff;font-size:1.7rem;
+}
+.purple .icon{background:#f3edff}
+.gold .icon{background:#fff0c2}
+.mode h2{font-size:1.08rem;margin:0;font-weight:900}
+.mode small{color:var(--accent);font-size:.7rem;font-weight:900;letter-spacing:1px}
+.mode p{font-size:.86rem;color:#65718a;margin:13px 0 16px}
+.play{
+  width:100%;padding:14px 10px;border:0;border-radius:15px;
+  background:var(--accent);color:white;font-weight:900;font-size:.95rem;
+  box-shadow:0 4px 0 color-mix(in srgb,var(--accent),#172849 28%);
+}
+.play:active{transform:translateY(3px);box-shadow:none}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.tool{
+  padding:16px 8px;border:0;border-radius:18px;background:white;
+  color:#576185;font-weight:800;box-shadow:0 4px 0 #e0e5f2;
+}
+.preview-note{font-size:.75rem;color:#737e97;margin-top:24px}
+.question{
+  margin-top:18px;padding:22px;background:white;border-radius:24px;
+  box-shadow:0 8px 0 #e1e7f4;
+}
+.question h2{font-size:1.12rem}
+.q-head{display:flex;justify-content:space-between;font-weight:900;color:#7560e5}
+.track{height:9px;border-radius:20px;background:#edf0fb;margin:14px 0 22px}
+.track div{width:30%;height:100%;background:#8b70ed;border-radius:20px}
+.answer{
+  display:flex;align-items:center;gap:12px;width:100%;
+  margin:12px 0;padding:13px;border:2px solid #e4e9f5;
+  border-radius:16px;background:white;text-align:left;color:#35405c;
+}
+.answer b{
+  display:grid;place-items:center;width:34px;height:34px;
+  flex-shrink:0;border-radius:11px;background:#edf2ff;color:#5a7cd1;
+}
+.answer.selected{border-color:#8a6ded;background:#f4f0ff}
+.answer.selected b{background:#8a6ded;color:white}
+.back{border:0;background:transparent;color:#6a7091;margin-top:24px;padding:10px}
+.overlay{
+  position:fixed;inset:0;z-index:10;overflow:auto;
+  display:grid;place-items:center;padding:24px;
+  background:#171338ed;
+}
+.celebration{
+  position:relative;isolation:isolate;width:100%;max-width:440px;
+  text-align:center;color:white;padding:30px 12px;
+}
+.rays{
+  position:absolute;z-index:-1;left:50%;top:240px;
+  width:660px;height:660px;max-width:150vw;max-height:150vw;
+  background:repeating-conic-gradient(#e6b95422 0deg 12deg,transparent 12deg 30deg);
+  border-radius:50%;transform:translate(-50%,-50%);
+  animation:rotate 35s linear infinite;
+}
+.congrats{
+  color:#ffe89a;font-size:clamp(1.25rem,6vw,1.8rem);
+  letter-spacing:1px;font-weight:950;
+}
+.award-label{font-size:.8rem;letter-spacing:4px;color:#c8bafb;margin-top:8px}
+.medal-wrap{position:relative;width:180px;margin:40px auto 32px}
+.medal{
+  display:grid;place-items:center;width:180px;height:180px;
+  border-radius:50%;border:10px solid #fff0a0;
+  background:linear-gradient(135deg,#fff0a4,#efb52f 45%,#c78313);
+  box-shadow:0 0 0 7px #d39023,0 0 55px #ffd96c88,inset 0 0 0 5px #d49620;
+  color:#fff7ce;font-size:5rem;
+  text-shadow:0 3px 0 #b77a12;
+  animation:appear .6s cubic-bezier(.2,1.5,.5,1) both;
+}
+.ribbon{
+  position:absolute;z-index:-1;top:130px;width:52px;height:105px;
+  background:#aa72f7;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
+}
+.ribbon.left{left:30px;transform:rotate(18deg)}
+.ribbon.right{right:30px;transform:rotate(-18deg)}
+.celebration h2{font-size:1.65rem;margin:55px 0 8px}
+.condition{color:#e1d9fa;font-size:.9rem}
+.celebration .play{
+  --accent:#8770ed;margin-top:25px;
+  background:linear-gradient(100deg,#7863e9,#ad7af5);
+}
+.confetti{
+  position:fixed;top:-25px;z-index:-1;width:9px;height:15px;
+  background:var(--c);left:var(--x);
+  animation:fall var(--duration) var(--delay) linear both;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(650deg)}
+}
+@keyframes rotate{
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@keyframes appear{
+  from{transform:scale(.4);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="top">
+    <div class="logo">IT<span>QUIZ!</span></div>
+    <div class="tag">DESIGN PREVIEW</div>
+  </div>
+
+  <section id="home-preview">
+    <h1>今日も、ひとつレベルアップ。</h1>
+    <p class="sub">10問からはじめる、あなたのITチャレンジ。</p>
+
+    <div class="streak">
+      <div class="eyebrow">DAILY STREAK</div>
+      <div class="days">🔥 現在 <strong>7</strong> 日連続学習中</div>
+      <div class="done">✓ 本日：学習済み</div>
+    </div>
+
+    <div class="section-title">さあ、どれに挑戦する？</div>
+
+    <article class="mode">
+      <div class="mode-head">
+        <div class="icon" aria-hidden="true">🚀</div>
+        <div><small>ALL GENRES</small><h2>全ジャンルで腕試し</h2></div>
+      </div>
+      <p>いろいろなジャンルから10問出題。満点を目指そう！</p>
+      <button class="play" type="button" onclick="showQuestion()">
+        全ジャンル10問チャレンジ！！
+      </button>
+    </article>
+
+    <article class="mode purple">
+      <div class="mode-head">
+        <div class="icon" aria-hidden="true">🎯</div>
+        <div><small>SELECT GENRE</small><h2>得意を伸ばそう</h2></div>
+      </div>
+      <p>ジャンルを選んで集中チャレンジ。苦手克服にも！</p>
+      <button class="play" type="button" onclick="showQuestion()">
+        ジャンル別10問チャレンジ！！
+      </button>
+    </article>
+
+    <article class="mode gold">
+      <div class="mode-head">
+        <div class="icon" aria-hidden="true">🏆</div>
+        <div><small>ULTIMATE CHALLENGE</small><h2>目指せ、100問連続正解！</h2></div>
+      </div>
+      <p>一度のミスで終了。あなたはどこまで進める？</p>
+      <button class="play" type="button" onclick="showQuestion()">
+        100問連続チャレンジ！！
+      </button>
+    </article>
+
+    <div class="tools">
+      <button class="tool" type="button" onclick="showCelebration()">
+        🏅 お祝い演出を見る
+      </button>
+      <button class="tool" type="button" onclick="showQuestion()">
+        🎮 回答画面を見る
+      </button>
+    </div>
+  </section>
+
+  <section id="question-preview" hidden>
+    <button class="back" type="button" onclick="showHome()">← ホーム見本へ</button>
+    <div class="question">
+      <div class="q-head"><span>QUESTION</span><span>03 / 10</span></div>
+      <div class="track"><div></div></div>
+      <h2>Webページを閲覧するソフトウェアはどれですか？</h2>
+
+      <button class="answer" type="button" onclick="selectAnswer(this)">
+        <b>A</b><span>表計算ソフト</span>
+      </button>
+      <button class="answer selected" type="button" onclick="selectAnswer(this)">
+        <b>B</b><span>ブラウザー</span>
+      </button>
+      <button class="answer" type="button" onclick="selectAnswer(this)">
+        <b>C</b><span>圧縮ソフト</span>
+      </button>
+      <button class="answer" type="button" onclick="selectAnswer(this)">
+        <b>D</b><span>電卓</span>
+      </button>
+
+      <button class="play" style="--accent:#8064e7;margin-top:12px"
+        type="button" onclick="showCelebration()">
+        次へ →
+      </button>
+      <p class="sub" style="margin:20px 0 0">
+        見本のため「次へ」でお祝い画面を表示します。
+        本体では回答中に正誤や獲得演出を表示しません。
+      </p>
+    </div>
+  </section>
+
+  <p class="preview-note">
+    デザイン確認専用です。日数・取得内容は見本の固定値です。
+    回答・成績の保存や本体への変更は行いません。効果音はありません。
+  </p>
+</main>
+
+<div id="celebration" class="overlay" hidden
+  role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+  <div class="celebration">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="congrats" id="celebration-title">CONGRATULATIONS!</div>
+    <div class="award-label">NEW MEDAL UNLOCKED</div>
+
+    <div class="medal-wrap" aria-hidden="true">
+      <div class="ribbon left"></div>
+      <div class="ribbon right"></div>
+      <div class="medal">★</div>
+    </div>
+
+    <h2>ゴールドメダル獲得！</h2>
+    <p class="condition">全ジャンル10問で7回連続満点</p>
+    <button id="close-celebration" class="play"
+      type="button" onclick="closeCelebration()">
+      やった！ 続ける
+    </button>
+  </div>
+</div>
+
+<script>
+"use strict";
+let previousFocus = null;
+
+function showQuestion() {
+  document.getElementById("home-preview").hidden = true;
+  document.getElementById("question-preview").hidden = false;
+  window.scrollTo(0, 0);
+}
+function showHome() {
+  document.getElementById("question-preview").hidden = true;
+  document.getElementById("home-preview").hidden = false;
+  window.scrollTo(0, 0);
+}
+function selectAnswer(button) {
+  document.querySelectorAll(".answer").forEach(
+    item => item.classList.remove("selected")
+  );
+  button.classList.add("selected");
+}
+function showCelebration() {
+  previousFocus = document.activeElement;
+  const overlay = document.getElementById("celebration");
+  overlay.querySelectorAll(".confetti").forEach(item => item.remove());
+  overlay.hidden = false;
+  document.getElementById("main").inert = true;
+  document.body.style.overflow = "hidden";
+
+  const colors = ["#ffd66e","#b59aff","#75dcfa","#ff91bb","#ffffff"];
+  for (let i = 0; i < 55; i++) {
+    const piece = document.createElement("i");
+    piece.className = "confetti";
+    piece.setAttribute("aria-hidden", "true");
+    piece.style.setProperty("--x", Math.random() * 100 + "%");
+    piece.style.setProperty("--c", colors[i % colors.length]);
+    piece.style.setProperty("--duration", 2.5 + Math.random() * 2 + "s");
+    piece.style.setProperty("--delay", Math.random() * .8 + "s");
+    overlay.append(piece);
+  }
+  document.getElementById("close-celebration").focus();
+}
+function closeCelebration() {
+  document.getElementById("celebration").hidden = true;
+  document.getElementById("main").inert = false;
+  document.body.style.overflow = "";
+  if (previousFocus) previousFocus.focus();
+}
+document.addEventListener("keydown", event => {
+  if (document.getElementById("celebration").hidden) return;
+  if (event.key === "Escape") closeCelebration();
+  if (event.key === "Tab") {
+    event.preventDefault();
+    document.getElementById("close-celebration").focus();
+  }
+});
+</script>
+</body>
+</html>
