@@ -544,6 +544,230 @@ h1 {
 }
 
 /* ===== ド派手なクイズゲーム版：ここまで ===== */
+  /* ===== カットイン演出 ===== */
+
+.overlay {
+  overflow-x: hidden;
+}
+
+.cutscene {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, #502584 0%, #140d2c 65%);
+}
+
+.cutscene-glow {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 55vmin;
+  height: 55vmin;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff4bf 0%,
+    #e7b25277 12%,
+    #b67aff33 35%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%) scale(.15);
+  opacity: 0;
+}
+
+.cutscene[data-phase="gather"] .cutscene-glow {
+  animation: gather-light .65s ease-out both;
+}
+
+.cutscene-caption {
+  position: absolute;
+  top: 62%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: #e9dbff;
+  font-weight: 900;
+  letter-spacing: 5px;
+  opacity: 0;
+}
+
+.cutscene[data-phase="gather"] .cutscene-caption {
+  animation: caption-in .5s ease-out both;
+}
+
+.cutscene-band {
+  position: absolute;
+  top: 36%;
+  left: -10%;
+  width: 120%;
+  padding: 24px 12px;
+  border-top: 4px solid #fff4b0;
+  border-bottom: 4px solid #fff4b0;
+  background: linear-gradient(
+    100deg,
+    #5c20b7,
+    #a342df 40%,
+    #ef6ac2 75%,
+    #9a38d3
+  );
+  box-shadow:
+    0 0 35px #cb64ef88,
+    0 12px 0 #120b2866;
+  text-align: center;
+  opacity: 0;
+}
+
+.cutscene-band strong {
+  display: block;
+  color: white;
+  font-size: clamp(1.5rem, 7vw, 3rem);
+  font-weight: 1000;
+  text-shadow:
+    0 3px 0 #692484,
+    0 0 14px #ffffff55;
+}
+
+.cutscene-band small {
+  color: #fff2ae;
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.cutscene[data-phase="cutin"] .cutscene-band {
+  animation: band-arrive .85s cubic-bezier(.15,.8,.2,1) both;
+}
+
+.cutscene-lines {
+  position: absolute;
+  inset: -30%;
+  opacity: 0;
+  transform: rotate(-9deg);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 23px,
+    #cba5ff44 24px 26px,
+    transparent 27px 46px
+  );
+}
+
+.cutscene[data-phase="cutin"] .cutscene-lines {
+  opacity: .7;
+  animation: speed-lines .5s linear infinite;
+}
+
+.mystery-medal {
+  position: relative;
+  width: 195px;
+  height: 195px;
+  display: grid;
+  place-items: center;
+  border: 6px solid #e6cb84;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #302044, #0f0b1b);
+  box-shadow:
+    0 0 0 8px #b17ce02b,
+    0 0 45px #ffcf6866;
+  color: #fff2b8;
+  font-size: 5rem;
+  font-weight: 1000;
+  opacity: 0;
+}
+
+.mystery-medal::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  border: 3px dashed #ffe9a8;
+  border-radius: 50%;
+}
+
+.cutscene[data-phase="mystery"] .mystery-medal {
+  animation: mystery-arrive .8s ease-out both;
+}
+
+.cutscene[data-phase="mystery"] .mystery-medal::before {
+  animation: mystery-ring 2s linear infinite;
+}
+
+.cutscene[data-phase="mystery"] .cutscene-caption {
+  top: calc(50% + 135px);
+  opacity: 1;
+  letter-spacing: 2px;
+}
+
+.cutscene-skip {
+  position: fixed;
+  z-index: 30;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff88;
+  border-radius: 30px;
+  background: #1c123be6;
+  color: white;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+@keyframes gather-light {
+  from {
+    transform: translate(-50%, -50%) scale(.15);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 1;
+  }
+}
+
+@keyframes caption-in {
+  to { opacity: 1; }
+}
+
+@keyframes band-arrive {
+  0% {
+    transform: translateX(-110%) rotate(-8deg);
+    opacity: 0;
+  }
+  28% {
+    transform: translateX(2%) rotate(-8deg);
+    opacity: 1;
+  }
+  40%, 80% {
+    transform: translateX(0) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110%) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes speed-lines {
+  to { background-position: 0 92px; }
+}
+
+@keyframes mystery-arrive {
+  from { transform: scale(.65); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mystery-ring {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutscene,
+  .cutscene-skip {
+    display: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -669,57 +893,236 @@ h1 {
 
 <script>
 "use strict";
+
 let previousFocus = null;
+let effectTimers = [];
+let revealed = false;
+let previousOverflow = "";
+
+const overlay = document.getElementById("celebration");
+const celebrationContent = overlay.querySelector(".celebration");
+const main = document.getElementById("main");
+const closeButton = document.getElementById("close-celebration");
+
+// 見本用のカットイン画面を追加します。
+const cutscene = document.createElement("div");
+cutscene.className = "cutscene";
+cutscene.hidden = true;
+cutscene.setAttribute("aria-hidden", "true");
+
+cutscene.innerHTML = `
+  <div class="cutscene-glow"></div>
+  <div class="cutscene-lines"></div>
+  <div class="cutscene-band">
+    <small>ACHIEVEMENT UNLOCKED</small>
+    <strong>新たな実績、解放！</strong>
+  </div>
+  <div class="mystery-medal">?</div>
+  <p class="cutscene-caption">何かが、輝きはじめた…</p>
+`;
+
+overlay.append(cutscene);
+
+const skipButton = document.createElement("button");
+skipButton.type = "button";
+skipButton.className = "cutscene-skip";
+skipButton.textContent = "演出をスキップ ≫";
+skipButton.hidden = true;
+skipButton.addEventListener("click", revealCelebration);
+overlay.append(skipButton);
+
+// 読み上げ向けに、演出の進行を伝える領域です。
+const effectStatus = document.createElement("div");
+effectStatus.setAttribute("role", "status");
+effectStatus.style.cssText =
+  "position:absolute;width:1px;height:1px;" +
+  "overflow:hidden;clip-path:inset(50%);";
+overlay.append(effectStatus);
 
 function showQuestion() {
   document.getElementById("home-preview").hidden = true;
   document.getElementById("question-preview").hidden = false;
   window.scrollTo(0, 0);
 }
+
 function showHome() {
   document.getElementById("question-preview").hidden = true;
   document.getElementById("home-preview").hidden = false;
   window.scrollTo(0, 0);
 }
+
 function selectAnswer(button) {
   document.querySelectorAll(".answer").forEach(
     item => item.classList.remove("selected")
   );
   button.classList.add("selected");
 }
-function showCelebration() {
-  previousFocus = document.activeElement;
-  const overlay = document.getElementById("celebration");
-  overlay.querySelectorAll(".confetti").forEach(item => item.remove());
-  overlay.hidden = false;
-  document.getElementById("main").inert = true;
-  document.body.style.overflow = "hidden";
 
-  const colors = ["#ffd66e","#b59aff","#75dcfa","#ff91bb","#ffffff"];
+function clearEffectTimers() {
+  effectTimers.forEach(timer => window.clearTimeout(timer));
+  effectTimers = [];
+}
+
+function scheduleEffect(callback, delay) {
+  effectTimers.push(window.setTimeout(callback, delay));
+}
+
+function setPhase(phase, announcement) {
+  cutscene.dataset.phase = phase;
+  effectStatus.textContent = announcement;
+
+  if (phase === "mystery") {
+    cutscene.querySelector(".cutscene-caption").textContent =
+      "その輝きの正体は…？";
+  }
+}
+
+function addConfetti() {
+  overlay.querySelectorAll(".confetti").forEach(
+    item => item.remove()
+  );
+
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const colors = [
+    "#ffd66e", "#b59aff", "#75dcfa", "#ff91bb", "#ffffff"
+  ];
+
   for (let i = 0; i < 100; i++) {
     const piece = document.createElement("i");
     piece.className = "confetti";
     piece.setAttribute("aria-hidden", "true");
     piece.style.setProperty("--x", Math.random() * 100 + "%");
     piece.style.setProperty("--c", colors[i % colors.length]);
-    piece.style.setProperty("--duration", 2.5 + Math.random() * 2 + "s");
+    piece.style.setProperty(
+      "--duration",
+      2.5 + Math.random() * 2 + "s"
+    );
     piece.style.setProperty("--delay", Math.random() * .8 + "s");
+
+    piece.addEventListener(
+      "animationend",
+      () => piece.remove(),
+      { once: true }
+    );
+
     overlay.append(piece);
   }
-  document.getElementById("close-celebration").focus();
 }
+
+function showCelebration() {
+  if (!overlay.hidden) return;
+
+  clearEffectTimers();
+  previousFocus = document.activeElement;
+  previousOverflow = document.body.style.overflow;
+  revealed = false;
+
+  overlay.querySelectorAll(".confetti").forEach(
+    item => item.remove()
+  );
+
+  // 獲得内容は、公開の瞬間まで表示しません。
+  celebrationContent.hidden = true;
+  cutscene.hidden = true;
+  skipButton.hidden = true;
+
+  overlay.hidden = false;
+  overlay.scrollTop = 0;
+  main.inert = true;
+  document.body.style.overflow = "hidden";
+
+  // 演出中は、非表示の獲得見出しではなく一般名を使います。
+  overlay.removeAttribute("aria-labelledby");
+  overlay.setAttribute("aria-label", "新規メダル獲得演出");
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduceMotion) {
+    revealCelebration();
+    return;
+  }
+
+  cutscene.hidden = false;
+  skipButton.hidden = false;
+
+  cutscene.querySelector(".cutscene-caption").textContent =
+    "何かが、輝きはじめた…";
+
+  setPhase("gather", "新たな実績の獲得演出です。");
+  skipButton.focus();
+
+  scheduleEffect(() => {
+    setPhase("cutin", "新たな実績、解放！");
+  }, 650);
+
+  scheduleEffect(() => {
+    setPhase("mystery", "獲得したメダルを公開します。");
+  }, 1550);
+
+  scheduleEffect(revealCelebration, 2600);
+}
+
+function revealCelebration() {
+  if (overlay.hidden || revealed) return;
+
+  revealed = true;
+  clearEffectTimers();
+
+  cutscene.hidden = true;
+  skipButton.hidden = true;
+  celebrationContent.hidden = false;
+
+  overlay.removeAttribute("aria-label");
+  overlay.setAttribute("aria-labelledby", "celebration-title");
+
+  effectStatus.textContent =
+    "CONGRATULATIONS! ゴールドメダル獲得。" +
+    "全ジャンル10問で7回連続満点。";
+
+  overlay.scrollTop = 0;
+  addConfetti();
+  closeButton.focus();
+}
+
 function closeCelebration() {
-  document.getElementById("celebration").hidden = true;
-  document.getElementById("main").inert = false;
-  document.body.style.overflow = "";
-  if (previousFocus) previousFocus.focus();
+  clearEffectTimers();
+
+  overlay.hidden = true;
+  cutscene.hidden = true;
+  skipButton.hidden = true;
+
+  overlay.querySelectorAll(".confetti").forEach(
+    item => item.remove()
+  );
+
+  main.inert = false;
+  document.body.style.overflow = previousOverflow;
+
+  if (previousFocus && previousFocus.isConnected) {
+    previousFocus.focus();
+  }
 }
+
 document.addEventListener("keydown", event => {
-  if (document.getElementById("celebration").hidden) return;
-  if (event.key === "Escape") closeCelebration();
+  if (overlay.hidden) return;
+
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeCelebration();
+    return;
+  }
+
+  // 演出中はスキップ、公開後は閉じるボタンへ移動します。
   if (event.key === "Tab") {
     event.preventDefault();
-    document.getElementById("close-celebration").focus();
+    (revealed ? closeButton : skipButton).focus();
   }
 });
 </script>
